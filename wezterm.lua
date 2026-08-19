@@ -19,6 +19,21 @@ local function windowsp()
   return wezterm.target_triple:find("windows") ~= nil
 end
 
+--- タブの題を簡易に変換
+--- 例1 C:\WINDOWS\system32\cmd.exe - nvim -> nvim
+--- 例2 C:\WINDOWS\system32\cmd.exe -> cmd.exe
+-- @param tab_title string WezTermから取得した元のタブタイトル
+-- @return string 簡易に変換したタブの題
+local function simplify_tab_title(tab_title)
+  if tab_title:find(" - ") then
+    tab_title = tab_title:gsub("^.* %- ", "")
+  end
+
+  tab_title = tab_title:gsub("(.*[/\\])(.*)", "%2")
+
+  return tab_title
+end
+
 -- 設定自動再読み込み
 config.automatically_reload_config = true
 
@@ -51,13 +66,28 @@ config.use_ime = true
 
 -- ウィンドウの装飾
 -- RESIZE: タイトルバー無効、サイズ変更は可能
-config.window_decorations = "RESIZE"
+--config.window_decorations = "RESIZE"
 
 -- 透過
 config.window_background_opacity = 0.88
 
 -- 裏側の暈し
 config.macos_window_background_blur = 10
+
+if windowsp() then
+  -- タブのテキストを簡易に
+  wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
+    local title = simplify_tab_title(tab.active_pane.title)
+
+    local index = tab.tab_index + 1
+
+    local display_title = string.format(" %d: %s ", index, title)
+
+    return {
+      { Text = display_title },
+    }
+  end)
+end
 
 -- タブバーの見た目
 --   true: OS標準的、可変幅フォント
