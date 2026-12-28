@@ -14,8 +14,9 @@ function module.apply_to_config(config)
   -- ----------------------------------------------------------------------------
 
   -- ウィンドウの装飾
+  -- INTEGRATED_BUTTONS: タイトルバー無効、ボタンは表示
   -- RESIZE: タイトルバー無効、サイズ変更は可能
-  config.window_decorations = "RESIZE"
+  config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 
   -- 透過
   -- config.window_background_opacity = 0.88
@@ -33,7 +34,7 @@ function module.apply_to_config(config)
   config.use_fancy_tab_bar = false
 
   -- タブが一つならタブバー非表示
-  config.hide_tab_bar_if_only_one_tab = true
+  -- config.hide_tab_bar_if_only_one_tab = true
 
   -- 新規タブボタン表示
   config.show_new_tab_button_in_tab_bar = false
