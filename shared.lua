@@ -40,9 +40,7 @@ function module.apply_to_config(config)
 
   -- フォント
   config.font = wezterm.font_with_fallback({
-    { family = "SauceCodePro Nerd Font", weight = "Regular" },
-    { family = "JetBrains Mono", weight = "Regular" },
-    { family = "BIZ UDGothic", weight = "Regular" },
+    { family = "HackGen Console NF", weight = "Regular" },
   })
 
   -- フォントサイズ
