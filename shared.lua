@@ -1,14 +1,9 @@
 --- 共通設定
 
+local wezterm = require("wezterm")
 local module = {}
 
 function module.apply_to_config(config)
-  -- 色
-  config.color_scheme = 'Kanagawa (Gogh)'
-
-  -- フォントサイズ
-  config.font_size = 18
-
   -- ----------------------------------------------------------------------------
   -- ウィンドウ
   -- ----------------------------------------------------------------------------
@@ -40,8 +35,25 @@ function module.apply_to_config(config)
   config.show_new_tab_button_in_tab_bar = false
 
   -- ----------------------------------------------------------------------------
+  -- フォント
+  -- ----------------------------------------------------------------------------
+
+  -- フォント
+  config.font = wezterm.font_with_fallback({
+    { family = "SauceCodePro Nerd Font", weight = "Regular" },
+    { family = "JetBrains Mono", weight = "Regular" },
+    { family = "BIZ UDGothic", weight = "Regular" },
+  })
+
+  -- フォントサイズ
+  config.font_size = 18
+
+  -- ----------------------------------------------------------------------------
   -- 雑多
   -- ----------------------------------------------------------------------------
+
+  -- 色
+  config.color_scheme = 'Kanagawa (Gogh)'
 
   -- 設定自動再読み込み
   config.automatically_reload_config = true

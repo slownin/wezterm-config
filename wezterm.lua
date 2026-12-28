@@ -14,6 +14,7 @@ elseif target:find("windows") then
   require("windows").apply_to_config(config)
 end
 
+-- ローカルファイル読み込み
 local ok, local_config = pcall(require, 'local')
 if ok and type(local_config) == 'table' then
   for k, v in pairs(local_config) do

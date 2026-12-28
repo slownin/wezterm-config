@@ -4,15 +4,6 @@ local wezterm = require("wezterm")
 local module = {}
 
 function module.apply_to_config(config)
-  -- フォントサイズ
-  config.font_size = 18
-
-  -- フォント
-  config.font = wezterm.font_with_fallback({
-    { family = "SauceCodePro Nerd Font", weight = "Regular" },
-    { family = "Hiragino Sans", weight = "Regular", scale = 1.0 }
-  })
-
   -- キー割り当て
   local keys = {}
 

@@ -18,16 +18,9 @@ local function simplify_tab_title(tab_title)
   return tab_title
 end
 
-function module.apply_to_config(config)
-  -- フォント
-  config.font = wezterm.font_with_fallback({
-    { family = "JetBrains Mono", weight = "Regular" },
-    { family = "BIZ UDGothic", weight = "Regular" },
-    { family = "Segoe UI Emoji", weight = "Regular" },
-  })
-
+function module.apply_to_config(_)
   -- タブのテキストを簡易に
-  wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
+  wezterm.on('format-tab-title', function(tab)
     local title = simplify_tab_title(tab.active_pane.title)
 
     local index = tab.tab_index + 1
